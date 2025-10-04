@@ -1,0 +1,68 @@
+[gd_scene load_steps=2 format=3 uid="uid://du0rq0n3g0kmk"]
+
+[ext_resource type="Script" uid="uid://cumndo8me1djg" path="res://scripts/pause_menu.gd" id="1_thtpl"]
+
+[node name="pauseMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_thtpl")
+
+[node name="bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.137255, 0.137255, 0.137255, 0.85098)
+
+[node name="paused" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1524.0
+offset_top = 274.0
+offset_right = 1974.0
+offset_bottom = 449.0
+theme_override_font_sizes/font_size = 128
+text = "Paused"
+
+[node name="box" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 1680.0
+offset_top = 504.0
+offset_right = 1862.0
+offset_bottom = 746.0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="btn1" type="Button" parent="box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Resume"
+flat = true
+
+[node name="btn2" type="Button" parent="box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Option"
+flat = true
+
+[node name="btn3" type="Button" parent="box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Save"
+flat = true
+
+[node name="btn4" type="Button" parent="box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Exit"
+flat = true
+
+[connection signal="pressed" from="box/btn1" to="." method="on_resume_pressed"]
+[connection signal="pressed" from="box/btn2" to="." method="on_option_pressed"]
+[connection signal="pressed" from="box/btn3" to="." method="on_save_pressed"]
+[connection signal="pressed" from="box/btn4" to="." method="on_exit_pressed"]

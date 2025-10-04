@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://cqjvhrrpstx7l"]
+
+[ext_resource type="Texture2D" uid="uid://bkryxkalafg7v" path="res://assets/car/Car Texture.png" id="1_6jb5u"]
+
+[resource]
+albedo_texture = ExtResource("1_6jb5u")
+metallic_specular = 0.2
+roughness = 0.8

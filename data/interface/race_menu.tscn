@@ -1,0 +1,143 @@
+[gd_scene load_steps=5 format=3 uid="uid://cay1u051l5ruy"]
+
+[ext_resource type="Script" uid="uid://cmsoxmj8h2d2m" path="res://scripts/race_menu.gd" id="1_6lemv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cp7wh"]
+bg_color = Color(0.0983685, 0.0983686, 0.0983685, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qs5ja"]
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b67if"]
+bg_color = Color(0.191787, 0.191787, 0.191787, 1)
+corner_radius_top_right = 32
+
+[node name="RaceMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6lemv")
+
+[node name="race" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -300.0
+offset_right = 500.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cp7wh")
+
+[node name="upper" type="Panel" parent="race"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 47.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qs5ja")
+
+[node name="exit" type="Panel" parent="race/upper"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -94.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_b67if")
+
+[node name="close" type="Label" parent="race/upper/exit"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="tittle" type="Label" parent="race/upper"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Race"
+
+[node name="text" type="Label" parent="race"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = -11.5
+offset_right = 110.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Play This Race to Win Money"
+
+[node name="reward" type="Label" parent="race"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = -103.0
+offset_right = 221.0
+offset_bottom = -80.0
+grow_vertical = 0
+text = "Reward: 50 BitCash"
+
+[node name="accept" type="Button" parent="race"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -984.0
+offset_top = -75.0
+offset_right = -713.0
+offset_bottom = -22.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Accept Challenge"
+flat = true
+
+[connection signal="gui_input" from="race/upper/exit" to="." method="on_close_pressed"]
+[connection signal="pressed" from="race/accept" to="." method="on_accept_pressed"]

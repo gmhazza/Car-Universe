@@ -1,0 +1,112 @@
+[gd_scene load_steps=6 format=3 uid="uid://bob544ulicx64"]
+
+[ext_resource type="Script" uid="uid://cjm8f56il12hp" path="res://scripts/store.gd" id="1_ee7gv"]
+[ext_resource type="Texture2D" uid="uid://cnnh5rybf7q5i" path="res://assets/car/levidrive.jpg" id="1_hkpbh"]
+[ext_resource type="Texture2D" uid="uid://ct5xf7rvm05ff" path="res://assets/car/cougar.jpg" id="2_2eoie"]
+[ext_resource type="FontFile" uid="uid://cvad5p5vafccg" path="res://assets/fonts/cmu-typewriter/Typewriter/cmuntb.ttf" id="2_qi0qw"]
+[ext_resource type="Texture2D" uid="uid://c66burgij0581" path="res://assets/car/beatball.jpg" id="5_27gtm"]
+
+[node name="store" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ee7gv")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.218791, 0.218791, 0.218791, 1)
+
+[node name="tittle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -82.0
+offset_top = 32.0
+offset_right = 82.0
+offset_bottom = 120.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_qi0qw")
+theme_override_font_sizes/font_size = 64
+text = "Store"
+
+[node name="scroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 52.0
+offset_top = 160.0
+offset_right = -48.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Hbox" type="HBoxContainer" parent="scroll"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="leviDrive" type="Button" parent="scroll/Hbox"]
+custom_minimum_size = Vector2(900, 800)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qi0qw")
+theme_override_font_sizes/font_size = 32
+text = "LeviDrive
+-160 mph
+-Good braking
+-1499 BitCash"
+icon = ExtResource("1_hkpbh")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="cougar" type="Button" parent="scroll/Hbox"]
+custom_minimum_size = Vector2(900, 800)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qi0qw")
+theme_override_font_sizes/font_size = 32
+text = "Cougar
+-180 mph
+-Excellent braking
+-3999 BitCash"
+icon = ExtResource("2_2eoie")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="beatball" type="Button" parent="scroll/Hbox"]
+custom_minimum_size = Vector2(900, 800)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qi0qw")
+theme_override_font_sizes/font_size = 32
+text = "BeetBox
+-120 mph
+-Average braking
+-999 bitCash"
+icon = ExtResource("5_27gtm")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1995.0
+offset_top = 49.0
+offset_right = 2077.0
+offset_bottom = 102.0
+theme_override_fonts/font = ExtResource("2_qi0qw")
+theme_override_font_sizes/font_size = 32
+text = "Back"
+
+[connection signal="pressed" from="scroll/Hbox/leviDrive" to="." method="on_levidrive_pressed"]
+[connection signal="pressed" from="scroll/Hbox/cougar" to="." method="on_cougar_pressed"]
+[connection signal="pressed" from="scroll/Hbox/beatball" to="." method="on_beatBall_pressed"]
+[connection signal="pressed" from="back" to="." method="on_back_pressed"]

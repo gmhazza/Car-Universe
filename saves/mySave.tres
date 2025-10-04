@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="fileSaver" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/fileSaver.gd" id="1_ij6va"]
+
+[resource]
+script = ExtResource("1_ij6va")
+bitCash = 501
+myName = "Hazza Shabir"
+playTime = 722.4163333332328
+haveCars = Array[String](["toyoko", "cougar", "levidrive"])

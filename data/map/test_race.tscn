@@ -1,0 +1,121 @@
+[gd_scene load_steps=10 format=3 uid="uid://y3igw44i00pf"]
+
+[ext_resource type="Script" uid="uid://4hdops40dp3h" path="res://scripts/test_race.gd" id="1_pfoo8"]
+[ext_resource type="FontFile" uid="uid://cvad5p5vafccg" path="res://assets/fonts/cmu-typewriter/Typewriter/cmuntb.ttf" id="2_qvysl"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fpewv"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_3qk3v"]
+sky_material = SubResource("ProceduralSkyMaterial_fpewv")
+
+[sub_resource type="Environment" id="Environment_62e25"]
+background_mode = 2
+sky = SubResource("Sky_3qk3v")
+tonemap_mode = 2
+
+[sub_resource type="Curve3D" id="Curve3D_8okrm"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 25, 0, 75, 0, 0, 0, 0, 0, 0, 50, 0, 75, 0, 0, 0, 0, 0, 0, 75, 6, 75, 0, 0, 0, 0, 0, 0, 100, 6, 75, 0, 0, 0, 0, 0, 0, 125, 0, 75, 0, 0, 0, 0, 0, 0, 150, 0, 75, 0, 0, 0, 0, 0, 0, 150, 0, 50, 0, 0, 0, 0, 0, 0, 95, 0, 50, 0, 0, 0, 0, 0, 0, 95, 0, 100, 0, 0, 0, 0, 0, 0, 150, 0, 100, 0, 0, 0, 0, 0, 0, 150, 6, 80, 0, 0, 0, 0, 0, 0, 150, 6, 50, 0, 0, 0, 0, 0, 0, 150, 0, 25, 0, 0, 0, 0, 0, 0, 150, 0, 0, 0, 0, 0, 0, 0, 0, 150, 0, -25, 0, 0, 0, 0, 0, 0, 0, 0, -25, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 19
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3c351"]
+size = Vector3(8, 3, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xnrvp"]
+transparency = 1
+albedo_color = Color(1, 1, 0, 0.368627)
+metallic_specular = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_80w3x"]
+material = SubResource("StandardMaterial3D_xnrvp")
+size = Vector3(8, 3, 1)
+
+[node name="TestRace" type="Node3D" node_paths=PackedStringArray("checkPoints")]
+script = ExtResource("1_pfoo8")
+checkPoints = [NodePath("checks/1"), NodePath("checks/2"), NodePath("checks/3"), NodePath("checks/4"), NodePath("checks/5"), NodePath("checks/6")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_62e25")
+
+[node name="spawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.1, 0)
+
+[node name="roadMesh" type="CSGPolygon3D" parent="."]
+use_collision = true
+collision_layer = 2
+polygon = PackedVector2Array(0, 0, 0, 0.05, 8, 0.05, 8, 0)
+mode = 2
+path_node = NodePath("../path")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+
+[node name="path" type="Path3D" parent="."]
+curve = SubResource("Curve3D_8okrm")
+
+[node name="checks" type="Node3D" parent="."]
+
+[node name="1" type="Marker3D" parent="checks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 35)
+
+[node name="2" type="Marker3D" parent="checks"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 40, 0, 79)
+
+[node name="3" type="Marker3D" parent="checks"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 140, 0, 79)
+
+[node name="4" type="Marker3D" parent="checks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91, 0, 65)
+
+[node name="5" type="Marker3D" parent="checks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154, 0, 0)
+
+[node name="6" type="Marker3D" parent="checks"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 50, 0, -29)
+
+[node name="win" type="Area3D" parent="checks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, 0)
+collision_layer = 2
+
+[node name="coll" type="CollisionShape3D" parent="checks/win"]
+shape = SubResource("BoxShape3D_3c351")
+disabled = true
+
+[node name="mesh" type="MeshInstance3D" parent="checks/win"]
+visible = false
+mesh = SubResource("BoxMesh_80w3x")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="countdown" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -170.0
+offset_top = 200.0
+offset_right = 170.0
+offset_bottom = 286.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_qvysl")
+theme_override_font_sizes/font_size = 64
+text = "Count Down"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="checks/win" to="." method="on_race_finished"]

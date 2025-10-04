@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=3 uid="uid://c1c40nfu71gcp"]
+
+[ext_resource type="Script" uid="uid://q3x1xg2tle3m" path="res://scripts/player.gd" id="1_lbnyc"]
+[ext_resource type="Script" uid="uid://bbsv0dhbklui6" path="res://addons/godot-joystick-addon-main/joystick.gd" id="2_5c0sk"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dtek5"]
+radius = 0.25
+
+[node name="Player" type="CharacterBody3D"]
+collision_mask = 3
+script = ExtResource("1_lbnyc")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_dtek5")
+
+[node name="Pivot" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="Camera" type="Camera3D" parent="Pivot"]
+
+[node name="Ray" type="RayCast3D" parent="Pivot/Camera"]
+target_position = Vector3(0, 0, -2)
+collision_mask = 3
+collide_with_areas = true
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Slider" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1045.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="interact" type="TouchScreenButton" parent="UI"]
+position = Vector2(1858, 560)
+
+[node name="Joystick" type="Node2D" parent="UI"]
+position = Vector2(210, 750)
+script = ExtResource("2_5c0sk")
+_small_circle_radius = 40
+_big_circle_radius = 100
+
+[connection signal="gui_input" from="UI/Slider" to="." method="on_slider_slide"]
+[connection signal="pressed" from="UI/interact" to="." method="on_btn_pressed"]

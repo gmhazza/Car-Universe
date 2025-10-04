@@ -1,0 +1,81 @@
+[gd_scene load_steps=3 format=3 uid="uid://da34a6gqrmv0q"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jn0ks"]
+bg_color = Color(0.0785329, 0.0785329, 0.0785329, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p5hdk"]
+bg_color = Color(0, 1, 1, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[node name="loadingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.138379, 0.138379, 0.138379, 1)
+
+[node name="tittle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -850.0
+offset_top = 100.0
+offset_right = -550.0
+offset_bottom = 188.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 64
+text = "Loading..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="tips" type="Label" parent="."]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 300.0
+offset_right = 330.0
+offset_bottom = 345.0
+theme_override_font_sizes/font_size = 32
+text = "Tips :
+- Gay are strictly prohibited in this Game
+- This game is made for only two genders (male/female)
+- Black Peoples also have equal Right compare to white peoples"
+
+[node name="bar" type="ProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -900.0
+offset_top = -80.0
+offset_right = 900.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 8
+theme_override_styles/background = SubResource("StyleBoxFlat_jn0ks")
+theme_override_styles/fill = SubResource("StyleBoxFlat_p5hdk")
+rounded = true
+show_percentage = false
+
+[node name="time" type="Timer" parent="."]
+one_shot = true

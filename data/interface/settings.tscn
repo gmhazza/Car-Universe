@@ -1,0 +1,119 @@
+[gd_scene load_steps=4 format=3 uid="uid://bs2pwiwfhn0oe"]
+
+[ext_resource type="Script" uid="uid://b4qqk370p33kv" path="res://scripts/settings.gd" id="1_ecaky"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2va6e"]
+bg_color = Color(0, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y4ea8"]
+bg_color = Color(0, 1, 1, 1)
+
+[node name="settings" type="ColorRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.173345, 0.173345, 0.173345, 1)
+script = ExtResource("1_ecaky")
+
+[node name="tabs" type="TabContainer" parent="."]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 176.0
+offset_right = 1885.0
+offset_bottom = 976.0
+theme_override_font_sizes/font_size = 32
+tab_alignment = 1
+current_tab = 1
+
+[node name="User Settings" type="TabBar" parent="tabs"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="sensitivity" type="Node2D" parent="tabs/User Settings"]
+position = Vector2(100, 100)
+
+[node name="Label" type="Label" parent="tabs/User Settings/sensitivity"]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "Sensitivity"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="tabs/User Settings/sensitivity"]
+offset_left = 1000.0
+offset_right = 1450.0
+offset_bottom = 32.0
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_2va6e")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_y4ea8")
+min_value = 1.0
+max_value = 10.0
+value = 3.0
+
+[node name="rotation" type="Node2D" parent="tabs/User Settings"]
+position = Vector2(100, 200)
+
+[node name="Label" type="Label" parent="tabs/User Settings/rotation"]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "Camera Rotation based on Car"
+
+[node name="CheckButton" type="CheckButton" parent="tabs/User Settings/rotation"]
+offset_left = 1000.0
+offset_right = 1044.0
+offset_bottom = 24.0
+scale = Vector2(2, 2)
+
+[node name="Render Settings" type="TabBar" parent="tabs"]
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="preset" type="Node2D" parent="tabs/Render Settings"]
+position = Vector2(100, 100)
+
+[node name="Label" type="Label" parent="tabs/Render Settings/preset"]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "Preset"
+
+[node name="OptionButton" type="OptionButton" parent="tabs/Render Settings/preset"]
+offset_left = 1200.0
+offset_right = 1363.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 32
+selected = 3
+item_count = 5
+popup/item_0/text = "Low"
+popup/item_0/id = 0
+popup/item_1/text = "Normal"
+popup/item_1/id = 1
+popup/item_2/text = "High"
+popup/item_2/id = 2
+popup/item_3/text = "Ultra"
+popup/item_3/id = 3
+popup/item_4/text = "Customize"
+popup/item_4/id = 4
+
+[node name="customize" type="Node2D" parent="tabs/Render Settings"]
+position = Vector2(200, 300)
+
+[node name="Shadows" type="Node2D" parent="tabs/Render Settings/customize"]
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1802.0
+offset_top = 978.0
+offset_right = 1884.0
+offset_bottom = 1031.0
+theme_override_font_sizes/font_size = 32
+text = "Back"
+
+[connection signal="value_changed" from="tabs/User Settings/sensitivity/HSlider" to="." method="on_sensitivity_changed"]
+[connection signal="toggled" from="tabs/User Settings/rotation/CheckButton" to="." method="on_button_toggled"]
+[connection signal="item_selected" from="tabs/Render Settings/preset/OptionButton" to="." method="on_preset_changed"]
+[connection signal="pressed" from="Back" to="." method="on_back_pressed"]

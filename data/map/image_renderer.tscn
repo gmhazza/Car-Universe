@@ -1,0 +1,60 @@
+[gd_scene load_steps=12 format=3 uid="uid://cnak1u2w4gs8g"]
+
+[ext_resource type="PackedScene" uid="uid://bj16ttshi6rga" path="res://data/actors/cougar_41_model.tscn" id="1_iqw7m"]
+[ext_resource type="Texture2D" uid="uid://bua7x41cv3vsn" path="res://assets/map/Ground037_1K_Color.jpg" id="1_pt83c"]
+[ext_resource type="Texture2D" uid="uid://b0br7nex5u8pp" path="res://assets/map/Ground037_1K_AmbientOcclusion.jpg" id="2_judn8"]
+[ext_resource type="Texture2D" uid="uid://bwtbysdoq1nht" path="res://assets/map/Ground037_1K_NormalGL.jpg" id="3_t72rp"]
+[ext_resource type="Texture2D" uid="uid://3aueesw866x1" path="res://assets/map/Ground037_1K_Roughness.jpg" id="4_6lpjc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7t6uw"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_nv72f"]
+sky_material = SubResource("ProceduralSkyMaterial_7t6uw")
+
+[sub_resource type="Environment" id="Environment_pmue4"]
+background_mode = 2
+sky = SubResource("Sky_nv72f")
+tonemap_mode = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2cyyk"]
+size = Vector2(64, 64)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ucsyn"]
+disable_ambient_light = true
+albedo_texture = ExtResource("1_pt83c")
+metallic_specular = 0.0
+roughness_texture = ExtResource("4_6lpjc")
+normal_enabled = true
+normal_scale = 4.0
+normal_texture = ExtResource("3_t72rp")
+ao_enabled = true
+ao_texture = ExtResource("2_judn8")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_kr4vu"]
+data = PackedVector3Array(32, 0, 32, -32, 0, 32, 32, 0, -32, -32, 0, 32, -32, 0, -32, 32, 0, -32)
+
+[node name="imageRenderer" type="Node"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_pmue4")
+
+[node name="3D" type="Node3D" parent="."]
+
+[node name="floor" type="MeshInstance3D" parent="3D"]
+mesh = SubResource("PlaneMesh_2cyyk")
+surface_material_override/0 = SubResource("StandardMaterial3D_ucsyn")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="3D/floor"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="3D/floor/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_kr4vu")
+
+[node name="cougar 41 model" parent="3D" instance=ExtResource("1_iqw7m")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 0, -0.2)
+
+[node name="Camera3D" type="Camera3D" parent="3D"]
+transform = Transform3D(0.5, 0.612372, -0.612372, 0, 0.707107, 0.707107, 0.866025, -0.353553, 0.353553, -2.5, 2.9, 1.1)

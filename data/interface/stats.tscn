@@ -1,0 +1,89 @@
+[gd_scene load_steps=3 format=3 uid="uid://cecvihfw7iguo"]
+
+[ext_resource type="FontFile" uid="uid://cvad5p5vafccg" path="res://assets/fonts/cmu-typewriter/Typewriter/cmuntb.ttf" id="1_hu0vn"]
+[ext_resource type="Script" uid="uid://2628lj7c4waa" path="res://scripts/stats.gd" id="1_j7sps"]
+
+[node name="stats" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_j7sps")
+
+[node name="bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.154876, 0.154876, 0.154876, 1)
+
+[node name="tittle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -167.5
+offset_top = 50.0
+offset_right = 167.5
+offset_bottom = 220.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_hu0vn")
+theme_override_font_sizes/font_size = 128
+text = "Stats"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -51.0
+offset_top = -21.5
+offset_right = 51.0
+offset_bottom = 21.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="name" type="Label" parent="Box"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_hu0vn")
+theme_override_font_sizes/font_size = 32
+text = "myname"
+
+[node name="cash" type="Label" parent="Box"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_hu0vn")
+theme_override_font_sizes/font_size = 32
+text = "cash"
+
+[node name="cars" type="Label" parent="Box"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_hu0vn")
+theme_override_font_sizes/font_size = 32
+text = "cars"
+
+[node name="playtime" type="Label" parent="Box"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_hu0vn")
+theme_override_font_sizes/font_size = 32
+text = "playtime"
+
+[node name="back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1963.0
+offset_top = 910.0
+offset_right = 2107.0
+offset_bottom = 1004.0
+theme_override_fonts/font = ExtResource("1_hu0vn")
+theme_override_font_sizes/font_size = 64
+text = "Back"
+flat = true
+
+[connection signal="pressed" from="back" to="." method="on_back_pressed"]

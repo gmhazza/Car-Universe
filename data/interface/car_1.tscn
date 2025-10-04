@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dehs3u2x88uhb"]
+
+[node name="car1" type="Button"]
+custom_minimum_size = Vector2(300, 300)
+offset_right = 200.0
+offset_bottom = 200.0
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true

@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://drnjambq5nqm2"]
+
+[ext_resource type="Script" uid="uid://iufhjtc75dfh" path="res://scripts/fps_meter.gd" id="1_jej8d"]
+
+[node name="fpsMeter" type="Label"]
+offset_left = 20.0
+offset_top = 1030.0
+offset_right = 97.0
+offset_bottom = 1065.0
+theme_override_font_sizes/font_size = 32
+text = "??? fps"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_jej8d")

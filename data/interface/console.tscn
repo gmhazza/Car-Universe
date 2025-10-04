@@ -1,0 +1,56 @@
+[gd_scene load_steps=6 format=3 uid="uid://cuus638dssd6b"]
+
+[ext_resource type="Script" uid="uid://dvmevw0oyihsr" path="res://scripts/console.gd" id="1_kojk2"]
+[ext_resource type="FontFile" uid="uid://cvad5p5vafccg" path="res://assets/fonts/cmu-typewriter/Typewriter/cmuntb.ttf" id="1_r7kfg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xfvkp"]
+bg_color = Color(0.0591259, 0.059126, 0.0591259, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btec3"]
+bg_color = Color(0.132372, 0.132372, 0.132372, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gdcrr"]
+bg_color = Color(0.133333, 0.133333, 0.133333, 1)
+
+[node name="console" type="Node2D"]
+position = Vector2(285, 137)
+script = ExtResource("1_kojk2")
+
+[node name="bg" type="Panel" parent="."]
+offset_right = 500.0
+offset_bottom = 300.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xfvkp")
+
+[node name="output" type="Label" parent="bg"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 27.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_r7kfg")
+theme_override_font_sizes/font_size = 32
+text = "console -updated"
+vertical_alignment = 2
+autowrap_mode = 1
+
+[node name="input" type="LineEdit" parent="bg"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 27.0
+offset_top = -43.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_r7kfg")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_btec3")
+theme_override_styles/focus = SubResource("StyleBoxFlat_gdcrr")
+clear_button_enabled = true
+caret_blink = true
+
+[connection signal="text_submitted" from="bg/input" to="." method="on_input_entered"]

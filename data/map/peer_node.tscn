@@ -1,0 +1,241 @@
+[gd_scene load_steps=7 format=3 uid="uid://bx0ri1rexhqoe"]
+
+[ext_resource type="Script" uid="uid://djn6eb62kln16" path="res://scripts/peer_node.gd" id="1_lpb3n"]
+[ext_resource type="FontFile" uid="uid://cvad5p5vafccg" path="res://assets/fonts/cmu-typewriter/Typewriter/cmuntb.ttf" id="1_yfrss"]
+[ext_resource type="PackedScene" uid="uid://bt2hxk02t5qap" path="res://data/map/multiplayer_map.tscn" id="2_hignc"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_7abck"]
+properties/0/path = NodePath("../cylinder:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("../cylinder:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_skwuu"]
+height = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_k0cle"]
+height = 1.0
+
+[node name="peerNode" type="Node"]
+script = ExtResource("1_lpb3n")
+metadata/_edit_vertical_guides_ = [-4.0, 453.0]
+
+[node name="synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("../multiplayerMap")
+replication_config = SubResource("SceneReplicationConfig_7abck")
+
+[node name="multiplayerMap" parent="." instance=ExtResource("2_hignc")]
+
+[node name="startMenu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg" type="ColorRect" parent="startMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.165144, 0.165144, 0.165144, 1)
+
+[node name="multiplayer" type="Label" parent="startMenu"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -368.5
+offset_top = 100.0
+offset_right = 368.5
+offset_bottom = 270.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_yfrss")
+theme_override_font_sizes/font_size = 128
+text = "MultiPlayer"
+
+[node name="btns" type="Control" parent="startMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="host" type="Button" parent="startMenu/btns"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -72.0
+offset_top = 500.0
+offset_right = 72.0
+offset_bottom = 594.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_yfrss")
+theme_override_font_sizes/font_size = 64
+text = "Host"
+flat = true
+
+[node name="join" type="Button" parent="startMenu/btns"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -72.0
+offset_top = 600.0
+offset_right = 72.0
+offset_bottom = 694.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_yfrss")
+theme_override_font_sizes/font_size = 64
+text = "Join"
+flat = true
+
+[node name="back" type="Button" parent="startMenu/btns"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -72.0
+offset_top = 700.0
+offset_right = 72.0
+offset_bottom = 794.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_yfrss")
+theme_override_font_sizes/font_size = 64
+text = "Back"
+flat = true
+
+[node name="joinSection" type="Control" parent="startMenu"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="tittle" type="Label" parent="startMenu/joinSection"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -221.0
+offset_top = 350.0
+offset_right = 221.0
+offset_bottom = 436.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_yfrss")
+theme_override_font_sizes/font_size = 64
+text = "Join a Server"
+
+[node name="ip_address" type="LineEdit" parent="startMenu/joinSection"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 500.0
+offset_right = 200.0
+offset_bottom = 551.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_yfrss")
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Server IP"
+alignment = 1
+clear_button_enabled = true
+caret_blink = true
+
+[node name="joinNow" type="Button" parent="startMenu/joinSection"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -38.0
+offset_top = 600.0
+offset_right = 38.0
+offset_bottom = 651.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_yfrss")
+theme_override_font_sizes/font_size = 32
+text = "Join"
+
+[node name="hostSection" type="Control" parent="startMenu"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="tittle" type="Label" parent="startMenu/hostSection"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -221.0
+offset_top = 350.0
+offset_right = 221.0
+offset_bottom = 436.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_yfrss")
+theme_override_font_sizes/font_size = 64
+text = "Host a Server"
+
+[node name="Button" type="Button" parent="startMenu/hostSection"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -38.0
+offset_top = 500.0
+offset_right = 38.0
+offset_bottom = 551.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_yfrss")
+theme_override_font_sizes/font_size = 32
+text = "Host"
+
+[node name="notice" type="Label" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -219.0
+offset_top = -80.0
+offset_right = 219.0
+offset_bottom = -57.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_yfrss")
+theme_override_font_sizes/font_size = 32
+text = "Multiplayer is not yet Implemented. It will available soon"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="cylinder" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 9.85)
+collision_layer = 2
+collision_mask = 3
+mass = 5.0
+
+[node name="coll" type="CollisionShape3D" parent="cylinder"]
+shape = SubResource("CylinderShape3D_skwuu")
+
+[node name="mesh" type="MeshInstance3D" parent="cylinder"]
+mesh = SubResource("CylinderMesh_k0cle")
+
+[connection signal="pressed" from="startMenu/btns/host" to="." method="on_host_pressed"]
+[connection signal="pressed" from="startMenu/btns/join" to="." method="on_join_pressed"]
+[connection signal="pressed" from="startMenu/btns/back" to="." method="on_back_pressed"]
+[connection signal="text_changed" from="startMenu/joinSection/ip_address" to="." method="on_ip_entered"]
+[connection signal="pressed" from="startMenu/joinSection/joinNow" to="." method="on_joinNow_pressed"]
+[connection signal="pressed" from="startMenu/hostSection/Button" to="." method="on_hostNow_pressed"]
